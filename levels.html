@@ -11,31 +11,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
     <style>
-        /* * =========================================
-         * VIBRANIUM THEME - CSS VARIABLES
-         * =========================================
-         */
+      
         :root {
-            --bg-dark: #050505;       /* Deepest Black */
-            --panel-bg: #0f0f0f;      /* Panel Grey */
-            --gold: #c5a059;          /* Rolls Royce Gold */
-            --gold-dim: #8a703e;      /* Darker Gold */
-            --text-main: #eeeeee;     /* Off-white */
-            --text-dim: #888888;      /* Grey text */
-            --success: #27ae60;       /* Green */
-            --fail: #c0392b;          /* Red */
-            --whatsapp: #25D366;      /* WhatsApp Brand Color */
+            --bg-dark: #050505;      
+            --panel-bg: #0f0f0f;      
+            --gold: #c5a059;       
+            --gold-dim: #8a703e;    
+            --text-main: #eeeeee;     
+            --text-dim: #888888;      
+            --success: #27ae60;       
+            --fail: #c0392b;          
+            --whatsapp: #25D366;      
             --lock-overlay: rgba(0, 0, 0, 0.85);
             --glass-border: rgba(197, 160, 89, 0.3);
         }
 
-        /* * =========================================
-         * GLOBAL RESET & SCROLLBAR
-         * =========================================
-         */
+      
         * {
             box-sizing: border-box;
-            user-select: none; /* Prevent highlighting text during game */
+            user-select: none;
         }
 
         body {
@@ -46,10 +40,10 @@
             padding: 0;
             display: flex;
             height: 100vh;
-            overflow: hidden; /* No scroll on main body */
+            overflow: hidden; 
         }
 
-        /* Custom Scrollbar for Word Box & Roadmap */
+       
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -64,10 +58,7 @@
             background: var(--gold); 
         }
 
-        /* * =========================================
-         * BACKGROUND VIDEO LAYER
-         * =========================================
-         */
+      
         .video-bg {
             position: fixed;
             top: 0;
@@ -80,10 +71,6 @@
             filter: contrast(1.2) grayscale(0.5);
         }
 
-        /* * =========================================
-         * LEFT SIDEBAR: ROADMAP
-         * =========================================
-         */
         .roadmap {
             width: 280px;
             background: var(--panel-bg);
@@ -132,7 +119,7 @@
             font-family: 'Courier New', monospace;
         }
 
-        /* Active Level Styling */
+       
         .level-node.active {
             border-color: var(--gold);
             opacity: 1;
@@ -142,7 +129,7 @@
             cursor: default;
         }
 
-        /* Completed Level Styling */
+
         .level-node.completed {
             border-color: var(--success);
             opacity: 0.8;
@@ -163,10 +150,7 @@
             font-size: 1.2rem;
         }
 
-        /* * =========================================
-         * MAIN GAME AREA
-         * =========================================
-         */
+     
         .main-stage {
             flex: 1;
             padding: 40px;
@@ -196,7 +180,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Headers */
+        
         h1 {
             font-family: 'Playfair Display', serif;
             color: var(--gold);
@@ -215,7 +199,6 @@
             letter-spacing: 3px;
         }
 
-        /* Timer Bar */
         .timer-track {
             width: 100%;
             height: 8px;
@@ -233,14 +216,13 @@
             transition: width 0.1s linear, background-color 0.3s;
         }
 
-        /* Word Display Box */
         .word-box {
             font-size: 1.5rem;
             line-height: 2;
             margin-bottom: 30px;
             color: #666;
             text-align: left;
-            height: 160px; /* Fixed height */
+            height: 160px; 
             overflow-y: auto;
             background: rgba(0,0,0,0.4);
             padding: 25px;
@@ -268,7 +250,6 @@
             text-decoration: line-through;
         }
 
-        /* Input Field */
         input[type="text"] {
             width: 100%;
             max-width: 500px;
@@ -294,7 +275,6 @@
             cursor: not-allowed;
         }
 
-        /* Status Message */
         #status-msg {
             height: 30px;
             margin-top: 20px;
@@ -303,10 +283,6 @@
             letter-spacing: 1px;
         }
 
-        /* * =========================================
-         * BUTTONS
-         * =========================================
-         */
         .btn-container {
             margin-top: 30px;
             display: flex;
@@ -370,10 +346,6 @@
             box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
         }
 
-        /* * =========================================
-         * CERTIFICATE SECTION UI
-         * =========================================
-         */
         #cert-section {
             display: none;
             text-align: center;
@@ -414,16 +386,10 @@
             color: #666;
             font-size: 0.9rem;
         }
-
-        /* Hidden Canvas */
         canvas {
             display: none;
         }
         
-        /* * =========================================
-         * RESPONSIVE
-         * =========================================
-         */
         @media (max-width: 800px) {
             body { flex-direction: column; overflow-y: auto; }
             .roadmap { width: 100%; height: 150px; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid #333; }
@@ -507,12 +473,7 @@
     <canvas id="certCanvas" width="1920" height="1080"></canvas>
 
     <script>
-        /*
-         * =========================================
-         * WORD DATABASE (EXTENSIVE LIST)
-         * Categorized for difficulty progression
-         * =========================================
-         */
+      
         const wordDatabase = {
             easy: [
                 "cat", "dog", "run", "sky", "cup", "hat", "pen", "box", "tea", "win", 
@@ -582,12 +543,6 @@
                 "photosynthesis", "chlorofluorocarbon", "deoxyribonucleic"
             ]
         };
-
-        /*
-         * =========================================
-         * LEVEL CONFIGURATION
-         * =========================================
-         */
         const levelConfig = [
             { id: 1, count: 10, type: 'easy', title: "Initiation", subtitle: "Basic Motor Functions" },
             { id: 2, count: 15, type: 'easy', title: "Warm Up", subtitle: "Increasing Velocity" },
@@ -600,12 +555,6 @@
             { id: 9, count: 50, type: 'mixed', title: "The Gauntlet", subtitle: "Mixed Endurance" },
             { id: 10, count: 20, type: 'boss', title: "Vibranium Tier", subtitle: "The Final Test" }
         ];
-
-        /*
-         * =========================================
-         * GAME STATE VARIABLES
-         * =========================================
-         */
         let currentLevelIndex = 0;
         let targetWords = [];
         let currentWordIndex = 0;
@@ -613,11 +562,10 @@
         let timerInterval;
         let isPlaying = false;
         
-        // Share Lock Logic
+       
         let shareCount = 0;
         const requiredShares = 5;
 
-        // DOM Elements
         const ui = {
             game: document.getElementById('game-ui'),
             cert: document.getElementById('cert-section'),
@@ -635,16 +583,10 @@
             certName: document.getElementById('cert-name'),
             lockIcon: document.getElementById('lock-icon')
         };
-
-        /*
-         * =========================================
-         * INITIALIZATION & ROADMAP
-         * =========================================
-         */
         window.onload = function() {
             renderRoadmap();
             ui.input.addEventListener('input', handleInput);
-            // Prevent spacebar scrolling
+           
             window.addEventListener('keydown', function(e) {
                 if(e.keyCode == 32 && e.target == document.body) {
                     e.preventDefault();
@@ -668,20 +610,10 @@
                 ui.roadmap.appendChild(node);
             });
             
-            // Auto scroll roadmap
+           
             const activeNode = document.querySelector('.level-node.active');
             if(activeNode) activeNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-
-        /*
-         * =========================================
-         * CORE GAME ENGINE
-         * =========================================
-         */
-
-        /**
-         * Generates a list of random words based on difficulty config
-         */
         function generateWords(count, type) {
             let pool = [];
             if(type === 'mixed') {
@@ -698,19 +630,16 @@
             return result;
         }
 
-        /**
-         * Starts the current level
-         */
+        
         function startGame() {
             const config = levelConfig[currentLevelIndex];
             
-            // Setup Level Data
+            
             ui.title.textContent = `Level ${config.id}: ${config.title}`;
             ui.subtitle.textContent = config.subtitle;
             targetWords = generateWords(config.count, config.type);
             
-            // Difficulty Scaling (Time Calculation)
-            let timePerWord = 2.0; // Base speed
+            let timePerWord = 2.0; 
             if (config.type === 'medium') timePerWord = 2.5;
             if (config.type === 'hard') timePerWord = 3.5;
             if (config.type === 'boss') timePerWord = 6.0;
@@ -718,7 +647,7 @@
 
             timeLeft = Math.ceil(targetWords.length * timePerWord);
             
-            // Reset UI State
+            
             ui.btnStart.style.display = 'none';
             ui.btnRestart.style.display = 'none';
             ui.input.disabled = false;
@@ -730,16 +659,10 @@
             currentWordIndex = 0;
             isPlaying = true;
             
-            // Render Words
             renderWordBox();
-            
-            // Start Timer
             startTimer(timeLeft);
         }
 
-        /**
-         * Timer Logic
-         */
         function startTimer(totalSeconds) {
             clearInterval(timerInterval);
             let remaining = totalSeconds;
@@ -752,7 +675,6 @@
                 const percentage = (remaining / totalSeconds) * 100;
                 ui.timerBar.style.width = `${percentage}%`;
 
-                // Color shift based on urgency
                 if (percentage < 30) ui.timerBar.style.backgroundColor = 'var(--fail)';
                 else if (percentage < 60) ui.timerBar.style.backgroundColor = 'orange';
 
@@ -761,10 +683,6 @@
                 }
             }, 100);
         }
-
-        /**
-         * Render the visual word list with highlighting
-         */
         function renderWordBox() {
             ui.wordDisplay.innerHTML = targetWords.map((word, idx) => {
                 if(idx < currentWordIndex) return `<span class="word-correct">${word}</span>`;
@@ -772,32 +690,25 @@
                 return `<span style="opacity:0.6">${word}</span>`;
             }).join(' ');
             
-            // Auto scroll word box to keep current word in view
             const highlighted = document.querySelector('.word-highlight');
             if(highlighted) {
                 highlighted.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
 
-        /**
-         * Input Event Handler
-         */
         function handleInput(e) {
             if(!isPlaying) return;
 
             const val = e.target.value.trim();
             const target = targetWords[currentWordIndex];
 
-            // Logic: Check if word matches AND (space pressed OR word matches exactly while typing)
-            // Note: We use e.data to check for spacebar, but also check full value match
+           
             if (e.data === " " || (val === target && e.inputType !== "deleteContentBackward")) {
                 if (val === target) {
-                    // Correct Word
                     currentWordIndex++;
-                    ui.input.value = ''; // Clear input
-                    renderWordBox(); // Update Visuals
+                    ui.input.value = ''; 
+                    renderWordBox(); 
 
-                    // Check Level Completion
                     if (currentWordIndex >= targetWords.length) {
                         completeLevel();
                     }
@@ -805,13 +716,12 @@
             }
         }
         
-        // Block spacebar default behavior in input to prevent scrolling
         ui.input.addEventListener('keydown', function(e) {
             if(e.key === ' ') {
                 const val = this.value.trim();
                 const target = targetWords[currentWordIndex];
                 if(val === target) {
-                    e.preventDefault(); // Stop space char
+                    e.preventDefault(); 
                     currentWordIndex++;
                     this.value = '';
                     renderWordBox();
@@ -820,11 +730,7 @@
             }
         });
 
-        /*
-         * =========================================
-         * GAME STATES: WIN / LOSS
-         * =========================================
-         */
+        
 
         function failLevel() {
             clearInterval(timerInterval);
@@ -835,9 +741,9 @@
             ui.status.style.color = "var(--fail)";
             ui.btnRestart.style.display = 'inline-block';
             
-            // Shake effect
+            
             ui.game.style.animation = 'none';
-            ui.game.offsetHeight; /* trigger reflow */
+            ui.game.offsetHeight; 
             ui.game.style.animation = 'shake 0.5s';
         }
 
@@ -849,15 +755,15 @@
             ui.status.textContent = "Level Verified. Preparing Next Sequence...";
             ui.status.style.color = "var(--success)";
             
-            // Increment Progress
+           
             currentLevelIndex++;
             renderRoadmap();
 
             if (currentLevelIndex >= levelConfig.length) {
-                // ALL LEVELS DONE
+             
                 setTimeout(showCertificateUI, 1500);
             } else {
-                // PREPARE NEXT LEVEL
+              
                 setTimeout(() => {
                     ui.btnStart.textContent = "Start Next Level";
                     ui.btnStart.style.display = 'inline-block';
@@ -873,35 +779,30 @@
             startGame();
         }
 
-        /*
-         * =========================================
-         * CERTIFICATE & SHARING LOGIC
-         * =========================================
-         */
+       
 
         function showCertificateUI() {
-            // Hide Game, Show Cert
             ui.game.style.display = 'none';
             ui.cert.style.display = 'block';
             
-            // Play success sound logic could go here
+            
         }
 
         function shareClick() {
             shareCount++;
             
-            // Update UI text
+
             if(shareCount <= requiredShares) {
                 ui.shareCounter.textContent = `${shareCount} / ${requiredShares}`;
                 ui.shareCounter.style.color = shareCount === requiredShares ? 'var(--success)' : 'white';
             }
 
-            // Simulated WhatsApp Share Link
+        
             const text = "I just completed the Vibranium Typing Challenge! Can you beat my score?";
             const url = "https://yourwebsite.com";
             window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, '_blank');
 
-            // Unlock Check
+         
             checkUnlock();
         }
 
@@ -926,62 +827,57 @@
             const canvas = document.getElementById('certCanvas');
             const ctx = canvas.getContext('2d');
 
-            // --- HIGH RES CANVAS DRAWING ---
             
-            // 1. Background
             const gradient = ctx.createLinearGradient(0, 0, 1920, 1080);
             gradient.addColorStop(0, "#050505");
             gradient.addColorStop(1, "#1a1a1a");
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, 1920, 1080);
 
-            // 2. Ornate Border (Gold)
             ctx.strokeStyle = "#c5a059";
             ctx.lineWidth = 20;
             ctx.strokeRect(40, 40, 1840, 1000);
             
-            // 3. Inner Line
+
             ctx.strokeStyle = "#ffffff";
             ctx.lineWidth = 2;
             ctx.strokeRect(80, 80, 1760, 920);
 
-            // 4. Logo / Header
             ctx.textAlign = "center";
             ctx.fillStyle = "#c5a059";
             ctx.font = "bold 100px 'Playfair Display'";
             ctx.fillText("VIBRANIUM TYPERATER", 960, 250);
 
-            // 5. Subtitle
+          
             ctx.fillStyle = "#eeeeee";
             ctx.font = "40px 'Montserrat'";
             ctx.fillText("CERTIFICATE OF EXCELLENCE", 960, 350);
 
-            // 6. Body Text
+            
             ctx.fillStyle = "#888888";
             ctx.font = "30px 'Montserrat'";
             ctx.fillText("This document certifies that", 960, 480);
 
-            // 7. User Name (Variable)
+      
             ctx.fillStyle = "#c5a059";
             ctx.font = "italic bold 120px 'Playfair Display'";
             ctx.shadowColor = "rgba(197, 160, 89, 0.5)";
             ctx.shadowBlur = 20;
             ctx.fillText(name, 960, 620);
-            ctx.shadowBlur = 0; // Reset shadow
+            ctx.shadowBlur = 0; 
 
-            // 8. Achievement Text
+           
             ctx.fillStyle = "#ffffff";
             ctx.font = "40px 'Montserrat'";
             ctx.fillText("Has successfully completed all 10 Levels of the", 960, 750);
             ctx.fillText("Advanced Typing Speed & Accuracy Course", 960, 810);
 
-            // 9. Footer / Date
+            
             const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
             ctx.fillStyle = "#666666";
             ctx.font = "30px 'Courier New'";
             ctx.fillText(`Issued: ${date}`, 960, 950);
             
-            // 10. Signature Line
             ctx.beginPath();
             ctx.moveTo(1300, 900);
             ctx.lineTo(1700, 900);
@@ -991,7 +887,6 @@
             ctx.font = "italic 30px 'Playfair Display'";
             ctx.fillText("Vibranium Systems AI", 1500, 940);
 
-            // --- DOWNLOAD TRIGGER ---
             const link = document.createElement('a');
             link.download = `Vibranium_Certificate_${name.replace(/\s/g, '_')}.png`;
             link.href = canvas.toDataURL('image/png');
