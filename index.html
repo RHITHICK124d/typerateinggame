@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VIBRANIUM TYPERATER</title>
     <style>
-        /* --- ROLLS-ROYCE AESTHETIC & GLOBAL STYLES --- */
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
         :root {
@@ -31,8 +30,6 @@
             justify-content: center;
             align-items: center;
         }
-
-        /* Video Backgrounds */
         .video-bg {
             position: fixed;
             top: 0;
@@ -53,8 +50,6 @@
             background: rgba(0, 0, 0, 0.6); /* Dark overlay for readability */
             z-index: 0;
         }
-
-        /* --- SCREENS --- */
         .screen {
             display: none; /* Hidden by default */
             position: relative;
@@ -70,9 +65,8 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- TYPOGRAPHY --- */
+        }  
+        
         h1 {
             font-family: 'Playfair Display', serif;
             font-size: 4rem;
@@ -92,7 +86,7 @@
             color: #cccccc;
         }
 
-        /* --- BUTTONS (GHOST STYLE) --- */
+      
         .btn {
             background: transparent;
             border: 1px solid rgba(255,255,255,0.4);
@@ -116,7 +110,6 @@
         .btn-gold { border-color: var(--accent-gold); color: var(--accent-gold); }
         .btn-gold:hover { background: var(--accent-gold); color: black; }
 
-        /* --- MONKEYTYPE REPLICA STYLES --- */
         #speed-test-display {
             font-family: 'Courier New', Courier, monospace;
             font-size: 1.8rem;
@@ -135,7 +128,7 @@
         .letter.correct { color: var(--correct); }
         .letter.incorrect { color: var(--incorrect); text-decoration: underline; }
         
-        /* Blinking Cursor logic */
+       
         .letter.current::before {
             content: '';
             position: absolute;
@@ -149,7 +142,6 @@
 
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* Hidden Input for Typing */
         #hidden-input {
             position: absolute;
             opacity: 0;
@@ -215,19 +207,16 @@
     </div>
 
     <script>
-        // --- GLOBAL STATE MANAGEMENT ---
         function switchScreen(screenName) {
-            // Hide all screens
+           
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            
-            // Show target screen
+        
             document.getElementById(`screen-${screenName}`).classList.add('active');
 
-            // Init specific modes
+      
             if (screenName === 'speedtest') startSpeedTest();
         }
 
-        // --- SPEED TEST ENGINE (MonkeyType Replica) ---
         const speedWordsList = "the be to of and a in that have i it for not on with he as you do at this but his by from they we say her she or an will my one all would there their what so up out if about who get which go me when make can like time no just him know take people into year your good some could them see other than then now look only come its over think also back after use two how our work first well way even new want because any these give day most us".split(" ");
         
         let speedTimer = 30;
@@ -239,13 +228,13 @@
         let generatedWords = [];
 
         function startSpeedTest() {
-            // Reset UI
+           
             document.getElementById('speed-results').style.display = 'none';
             document.getElementById('speed-game-area').style.display = 'block';
             document.getElementById('hidden-input').value = '';
             document.getElementById('hidden-input').focus();
             
-            // Generate Random Words
+           
             const displayDiv = document.getElementById('speed-test-display');
             displayDiv.innerHTML = '';
             generatedWords = [];
@@ -264,8 +253,7 @@
                 });
                 displayDiv.appendChild(wordSpan);
             }
-
-            // Reset Logic
+    
             currentWordIndex = 0;
             correctChars = 0;
             totalChars = 0;
@@ -274,7 +262,6 @@
             document.getElementById('speed-timer').textContent = speedTimer;
             updateCursor();
 
-            // Start Timer
             if (speedInterval) clearInterval(speedInterval);
             speedInterval = setInterval(() => {
                 speedTimer--;
@@ -292,27 +279,25 @@
             const currentWordDiv = wordDivs[currentWordIndex];
             const letters = currentWordDiv.querySelectorAll('.letter');
 
-            // Handle Space (Next Word)
+         
             if (inputVal.endsWith(' ')) {
-                // Mark remaining letters as incorrect if skipped
+               
                 if (inputVal.trim().length < currentWordStr.length) {
                     for(let i=inputVal.trim().length; i<currentWordStr.length; i++) {
                         letters[i].classList.add('incorrect');
                     }
                 }
                 
-                e.target.value = ''; // Clear input
+                e.target.value = ''; 
                 currentWordIndex++;
                 updateCursor();
                 
-                // Scroll if needed (simple logic)
                 if (currentWordDiv.offsetTop > 50) {
                      currentWordDiv.parentNode.scrollTop += 30;
                 }
                 return;
             }
 
-            // Character Validation
             const charIndex = inputVal.length - 1;
             if (charIndex < currentWordStr.length) {
                 const typedChar = inputVal[charIndex];
@@ -327,7 +312,6 @@
                     letters[charIndex].classList.remove('correct');
                 }
             } else {
-                // Overtyping (extra letters)
                 currentWordDiv.style.textDecoration = "underline red"; 
             }
             totalChars++;
@@ -335,7 +319,6 @@
         });
 
         function updateCursor(charIndex = 0) {
-            // Remove old cursors
             document.querySelectorAll('.letter.current').forEach(el => el.classList.remove('current'));
             
             const wordDivs = document.querySelectorAll('#speed-test-display .word');
@@ -351,7 +334,6 @@
             clearInterval(speedInterval);
             speedGameActive = false;
             
-            // Calculate Stats
             const minutes = 30 / 60;
             const wpm = Math.round((correctChars / 5) / minutes);
             const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 0;
@@ -363,7 +345,6 @@
             document.getElementById('speed-results').style.display = 'block';
         }
 
-        // Global hotkey
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Tab' && document.getElementById('screen-speedtest').classList.contains('active')) {
                 e.preventDefault();
